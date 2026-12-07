@@ -19,7 +19,7 @@
 \newcommand{\type}[1]{\texttt{\small #1}}
 
 \title{\vspace{-1.2cm}Assignment 1: Detecting Scientific Conflicts with Prompting}
-\author{Vo Duc Trung Hieu (Student ID: 434524) \\ Engineering with Generative AI, Winter Semester 2026/27}
+\author{Vo Duc Trung Hieu (Student ID: 434524) \\ Engineering with Generative AI, Winter Semester 2026/27 \\ \small Code and outputs: \url{https://github.com/trunnghieu01/rptu_engineering_with_genai} (folder \texttt{assignment\_1/})}
 \date{7 December 2026}
 
 \begin{document}
@@ -59,7 +59,7 @@ The model (\code{gemma-4-31b-it} via the GWDG Academic Cloud, temperature 0.0) r
   \item \textbf{Output:} \emph{``Return ONLY a JSON object''} with \code{conflicting\_claim}, \code{conflict\_type} and \code{explanation} (two to four sentences).
 \end{enumerate}
 
-The strategies differ as follows. \textbf{Zero-shot} uses the skeleton only. \textbf{Few-shot} adds one worked example with its JSON answer, taken from psychology (the ego-depletion replication failure) so that it does not reveal any answer. \textbf{Structured} asks the model to first compare research question, method, evaluation, main finding and cause, and to return this comparison in an extra \code{comparison} field before the answer. The full templates are in \code{prompts/} and the exact prompts sent for each pair are in \code{pair\_N/rendered\_prompts/}.
+The strategies differ as follows. \textbf{Zero-shot} uses the skeleton only. \textbf{Few-shot} adds one worked example with its JSON answer, taken from psychology (the ego-depletion replication failure) so that it does not reveal any answer. \textbf{Structured} asks the model to first compare research question, method, evaluation, main finding and cause, and to return this comparison in an extra \code{comparison} field before the answer. The full templates are in \code{assignment\_1/prompts/} of the \href{https://github.com/trunnghieu01/rptu_engineering_with_genai}{Git repository}, and the exact prompts sent for each pair are in \code{pair\_N/rendered\_prompts/}.
 
 Table~\ref{tab:results} compares the answers with the gold labels. Claim match and explanation score (1 = wrong, 5 = as good as the gold label) were assigned by hand.
 
@@ -115,5 +115,10 @@ Only partially. From the abstracts alone the model could tell that the papers pr
   \item \textbf{Architecture and masking:} predictor type (cross-attention vs.\ self-attention) and masking strategy (inverse block vs.\ multi-block).
   \item \textbf{Scale and evaluation protocol:} 142M vs.\ 1.7B training images, ImageNet-1k pre-training for I-JEPA, attentive probing vs.\ linear \code{[CLS]} probing, and benchmarks such as ADE20K and CLEVR. These conditions are what make the conflicts partly a scope mismatch, and they only appear in the experiment tables.
 \end{itemize}
+
+% ---------------------------------------------------------------------------
+\section*{Use of AI tools}
+
+I used Claude Code (Claude Opus 5.5) to write the pipeline code (\code{main.py}), draft the prompt templates and the README, and turn my notes into this report. I chose the papers, wrote the gold labels, ran the experiments and scored the model outputs myself.
 
 \end{document}
