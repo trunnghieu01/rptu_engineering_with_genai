@@ -1,0 +1,21 @@
+{
+  "pair_id": "vo-pair3",
+  "domain": "self-supervised visual pretraining",
+  "paper_a": {
+    "title": "Cluster and Predict Latent Patches for Improved Masked Image Modeling",
+    "authors": "Timothée Darcet, Federico Baldassarre, Maxime Oquab, Julien Mairal, Piotr Bojanowski",
+    "year": 2025,
+    "doi_or_url": "https://arxiv.org/abs/2502.08769"
+  },
+  "paper_b": {
+    "title": "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture",
+    "authors": "Mahmoud Assran, Quentin Duval, Ishan Misra, Piotr Bojanowski, Pascal Vincent, Michael Rabbat, Yann LeCun, Nicolas Ballas",
+    "year": 2023,
+    "doi_or_url": "https://arxiv.org/abs/2301.08243"
+  },
+  "conflicting_claim": "Direct L2 regression of continuous EMA teacher patch embeddings with multi-block masking is sufficient for stable, high-performing pure masked image modeling across visual tasks",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Section 3 (Sections 3.1-3.2, Figures 3-5) & Table 1: Finds that continuous latent regression suffers from instability and collapse, instead using online clustering of teacher patches with a cross-entropy loss, inverse block masking (65% masked), and a cross-attention predictor querying dropped patch coordinates.",
+  "evidence_b": "Section 3 & Section 5, Table 6: Shows that predicting continuous EMA target representations directly via average L2 distance avoids collapse without clustering when paired with multi-block masking and a self-attention predictor conditioned on target block positions.",
+  "explanation": "The disagreement reflects coupled objective-masking designs and different evaluation scopes rather than a direct contradiction. I-JEPA relies on large multi-block targets (Table 6) so that continuous L2 regression captures global semantics evaluated via ImageNet-1k linear probes (Table 1). CAPI replaces continuous regression with discrete cluster-assignment cross-entropy, enabling inverse block masking and independent patch prediction (Section 3, Table 1) while evaluating dense pixel-level localization on ADE20K (Table 3), where I-JEPA's block-level objective underperforms."
+}

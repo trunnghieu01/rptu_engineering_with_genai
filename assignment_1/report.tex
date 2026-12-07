@@ -1,0 +1,119 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\setlist{nosep, leftmargin=*}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\type}[1]{\texttt{\small #1}}
+
+\title{\vspace{-1.2cm}Assignment 1: Detecting Scientific Conflicts with Prompting}
+\author{Vo Duc Trung Hieu (Student ID: 434524) \\ Engineering with Generative AI, Winter Semester 2026/27}
+\date{7 December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.8cm}
+
+% ---------------------------------------------------------------------------
+\section{Paper pairs}
+
+All three pairs come from self-supervised learning (SSL) for visual representation models, my area of interest. I chose three recent, openly available papers that each represent a different SSL training paradigm and combined them into three pairs:
+
+\begin{itemize}
+  \item \textbf{DINOv3} (Sim\'eoni et al., 2025, \href{https://arxiv.org/abs/2508.10104}{arXiv:2508.10104}): joint self-distillation with a global image-level objective (DINO) and a local patch-level objective (iBOT), multi-crop augmentations, and Gram anchoring, scaled to 7B parameters and 1.7B images.
+  \item \textbf{CAPI} (Darcet et al., 2025, \href{https://arxiv.org/abs/2502.08769}{arXiv:2502.08769}): pure masked image modeling that predicts clusterings of latent patches, with no global objective and no multi-crop.
+  \item \textbf{I-JEPA} (Assran et al., 2023, \href{https://arxiv.org/abs/2301.08243}{arXiv:2301.08243}): predicts the latent representations of masked target blocks without hand-crafted augmentations.
+\end{itemize}
+
+I consider each pair a meaningful disagreement because the two papers address the same question (how to learn strong general-purpose visual features without labels), evaluate on overlapping benchmarks, and each argues that its own training paradigm is the better answer. The disagreement is about a concrete design claim, not wording:
+
+\begin{itemize}
+  \item \textbf{Pair 1 (DINOv3 vs.\ CAPI):} whether strong representations require combining global and local objectives, or whether pure masked latent-patch prediction is enough.
+  \item \textbf{Pair 2 (DINOv3 vs.\ I-JEPA):} whether view-invariance objectives with hand-crafted augmentations degrade fine-grained spatial features and should be replaced by augmentation-free latent prediction.
+  \item \textbf{Pair 3 (CAPI vs.\ I-JEPA):} whether direct L2 regression of continuous teacher patch embeddings is sufficient, or whether it is unstable and should be replaced by cluster prediction with a cross-entropy loss.
+\end{itemize}
+
+All three gold labels use \type{methodological\_disagreement}: the papers do not contradict each other's numbers but reach different conclusions because they differ in objective, data scale and evaluation protocol. A limitation of this set is that it covers only one conflict type.
+
+% ---------------------------------------------------------------------------
+\section{Prompts and results}
+
+The model (\code{gemma-4-31b-it} via the GWDG Academic Cloud, temperature 0.0) received the two abstracts, extracted from the PDFs once and reused for every strategy so that only the prompt changes. All three prompts share the same skeleton:
+
+\begin{enumerate}
+  \item \textbf{Role:} \emph{``You are an expert scientific reviewer in Computer Science, specialized in Computer Vision and Self-Supervised Learning''}, followed by one sentence on the relevant method families and evaluation protocols.
+  \item \textbf{Task} and the table of the six conflict types from the assignment, each with a snake\_case identifier for the JSON answer.
+  \item \textbf{Papers:} title, year and abstract, wrapped in \code{<paper\_a>} and \code{<paper\_b>} tags.
+  \item \textbf{Output:} \emph{``Return ONLY a JSON object''} with \code{conflicting\_claim}, \code{conflict\_type} and \code{explanation} (two to four sentences).
+\end{enumerate}
+
+The strategies differ as follows. \textbf{Zero-shot} uses the skeleton only. \textbf{Few-shot} adds one worked example with its JSON answer, taken from psychology (the ego-depletion replication failure) so that it does not reveal any answer. \textbf{Structured} asks the model to first compare research question, method, evaluation, main finding and cause, and to return this comparison in an extra \code{comparison} field before the answer. The full templates are in \code{prompts/} and the exact prompts sent for each pair are in \code{pair\_N/rendered\_prompts/}.
+
+Table~\ref{tab:results} compares the answers with the gold labels. Claim match and explanation score (1 = wrong, 5 = as good as the gold label) were assigned by hand.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llcccc}
+\toprule
+Pair & Strategy & Predicted type & Type correct & Claim correct & Explanation (1--5) \\
+\midrule
+1 & zero-shot  & methodological & yes & no  & 3.0 \\
+1 & few-shot   & methodological & yes & no  & 3.0 \\
+1 & structured & methodological & yes & no  & 3.0 \\
+\midrule
+2 & zero-shot  & methodological & yes & yes & 3.5 \\
+2 & few-shot   & methodological & yes & yes & 3.5 \\
+2 & structured & methodological & yes & no  & 3.0 \\
+\midrule
+3 & zero-shot  & methodological & yes & no  & 3.5 \\
+3 & few-shot   & methodological & yes & no  & 3.5 \\
+3 & structured & methodological & yes & no  & 3.5 \\
+\midrule
+\multicolumn{2}{l}{\textbf{Zero-shot} (all pairs)}  & & 3/3 & 1/3 & 3.33 \\
+\multicolumn{2}{l}{\textbf{Few-shot} (all pairs)}   & & 3/3 & 1/3 & 3.33 \\
+\multicolumn{2}{l}{\textbf{Structured} (all pairs)} & & 3/3 & 0/3 & 3.17 \\
+\bottomrule
+\end{tabular}
+\caption{Results per pair and prompting strategy.}
+\label{tab:results}
+\end{table}
+
+All nine answers have the correct conflict type, but this says little: every gold label is \type{methodological\_disagreement}, and the model chose that type in every case. The strategies differ mainly in the conflicting claim. Zero-shot and few-shot produced almost identical answers, so the out-of-domain example changed the format of the answer but not its content. The structured prompt did not help. For pair 2 it even concluded that \emph{``there is no direct scientific conflict''}, because after the comparison the papers looked like two independent proposals rather than a disagreement. No answer broke the output rules: all were valid JSON with an allowed type and a 2--4 sentence explanation.
+
+% ---------------------------------------------------------------------------
+\section{Failure case: the conflicting claim of pair 1}
+
+For pair 1 (DINOv3 vs.\ CAPI), all three strategies gave a claim that is too general:
+
+\begin{itemize}
+  \item \textbf{Model (zero-shot):} \emph{``Whether Masked Image Modeling (MIM) can achieve state-of-the-art performance compared to self-distillation methods like the DINO series.''}
+  \item \textbf{Gold:} \emph{``Strong general-purpose visual representations require combining global image-level discriminative objectives with local patch-level objectives rather than relying solely on pure masked latent patch prediction.''}
+\end{itemize}
+
+The model frames the conflict as a performance race between two families of methods, at the level of the training paradigm. The gold claim is about the \emph{training objective}: whether a global image-level loss is needed in addition to the local patch-level loss. The likely cause is that the abstracts do not contain this information. The DINOv3 abstract only mentions scaling, Gram anchoring and post-hoc adaptation; it never says that the model is trained with a combined global (DINO) and local (iBOT) objective. The CAPI abstract calls the method ``pure-MIM'' but does not say that this means removing the global \code{[CLS]} loss and the multi-crop views. What both abstracts do contain is performance statements (``lag behind the state-of-the-art'', ``approaching DINOv2'', ``outperforms the specialized state of the art''), so the model built its claim from those. The explanations of all three strategies say the same thing (``the disagreement stems from the different training paradigms''), which is why they all score 3: correct in direction, but without the mechanism.
+
+% ---------------------------------------------------------------------------
+\section{Can a conflict be identified from the abstracts alone?}
+
+Only partially. From the abstracts alone the model could tell that the papers propose competing paradigms and that the disagreement is methodological, but it could not identify the specific point of disagreement in any pair except pair 2, where the I-JEPA abstract explicitly says that it avoids hand-crafted augmentations. Abstracts describe the high-level concept and headline results, not the details that the conflicts depend on. The missing evidence was:
+
+\begin{itemize}
+  \item \textbf{Training objectives:} which losses are used (global \code{[CLS]} loss, patch-level loss, L2 regression vs.\ cluster cross-entropy). These are described in the method sections (e.g.\ Section 3 of CAPI and I-JEPA).
+  \item \textbf{Architecture and masking:} predictor type (cross-attention vs.\ self-attention) and masking strategy (inverse block vs.\ multi-block).
+  \item \textbf{Scale and evaluation protocol:} 142M vs.\ 1.7B training images, ImageNet-1k pre-training for I-JEPA, attentive probing vs.\ linear \code{[CLS]} probing, and benchmarks such as ADE20K and CLEVR. These conditions are what make the conflicts partly a scope mismatch, and they only appear in the experiment tables.
+\end{itemize}
+
+\end{document}

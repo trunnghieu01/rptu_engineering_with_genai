@@ -1,0 +1,47 @@
+{
+  "pair_id": "pair_3",
+  "gold_pair_id": "vo-pair3",
+  "model": "gemma-4-31b-it",
+  "evaluated_at": "2026-12-07T16:12:33+00:00",
+  "temperature": 0.0,
+  "input_text": {
+    "paper_a": "paper_a_abstract.txt",
+    "paper_b": "paper_b_abstract.txt"
+  },
+  "prompt_templates": {
+    "zero_shot": "prompts/zero_shot.md",
+    "few_shot": "prompts/few_shot.md",
+    "structured": "prompts/structured.md"
+  },
+  "predictions": {
+    "zero_shot": {
+      "conflicting_claim": "Whether the optimal way to learn high-quality semantic representations via masked image modeling is through the prediction of latent clusterings or through a joint-embedding predictive architecture (JEPA).",
+      "conflict_type": "methodological_disagreement",
+      "explanation": "Paper B proposes I-JEPA, which focuses on predicting target block representations in a latent space to avoid generative pitfalls and hand-crafted augmentations. Paper A argues that existing MIM models (which would include the predictive paradigm of I-JEPA) still lag behind state-of-the-art performance, proposing instead a clustering-based loss (CAPI) to improve representation quality. The disagreement lies in the fundamental objective function used to supervise the prediction of masked patches."
+    },
+    "few_shot": {
+      "conflicting_claim": "Whether Masked Image Modeling (MIM) frameworks can achieve state-of-the-art semantic representation performance compared to joint-embedding predictive architectures.",
+      "conflict_type": "methodological_disagreement",
+      "explanation": "Paper B argues that a non-generative Joint-Embedding Predictive Architecture (I-JEPA) is necessary to learn highly semantic representations without relying on hand-crafted augmentations. In contrast, Paper A claims that a pure-MIM framework (CAPI) can approach state-of-the-art performance (like DINOv2) by changing the target representation to latent clusterings. The disagreement stems from their different methodological approaches to predicting masked patches: one using a joint-embedding predictive architecture and the other using a clustering-based MIM loss."
+    },
+    "structured": {
+      "conflicting_claim": "Whether the optimal way to learn semantic representations via masking is through a clustering-based MIM framework (Paper A) or a non-generative Joint-Embedding Predictive Architecture (Paper B).",
+      "conflict_type": "methodological_disagreement",
+      "explanation": "Paper A and Paper B propose different architectural paradigms to solve the problem of representation learning from masked images. Paper A advocates for a refined MIM approach using latent cluster prediction to bridge the gap to state-of-the-art models. In contrast, Paper B argues that a non-generative joint-embedding approach (I-JEPA) is the superior way to capture semantic information without relying on generative targets or heavy augmentations.",
+      "extra": {
+        "comparison": {
+          "research_question": "Paper A asks how to improve Masked Image Modeling (MIM) to reach state-of-the-art performance via latent cluster prediction. Paper B asks how to learn semantic representations without hand-crafted augmentations using a Joint-Embedding Predictive Architecture (JEPA).",
+          "method": "Paper A uses a pure-MIM framework (CAPI) with a clustering-based loss and ViT-L backbone. Paper B uses a non-generative joint-embedding architecture (I-JEPA) predicting target block representations from a context block using ViT-Huge/14.",
+          "evaluation": "Paper A reports linear probing accuracy on ImageNet (83.8%) and mIoU on ADE20K (32.1%). Paper B reports downstream performance on linear classification, object counting, and depth prediction.",
+          "main_finding": "Paper A concludes that predicting latent clusterings allows MIM to substantially outperform previous MIM methods and approach DINOv2. Paper B concludes that a non-generative predictive architecture (I-JEPA) is highly scalable and effective for semantic representations.",
+          "cause": "The papers differ in their fundamental approach to the 'prediction' task in masked modeling: Paper A focuses on improving the target representation via clustering within a MIM framework, while Paper B argues for a non-generative joint-embedding approach to avoid the pitfalls of pixel-level or generative reconstruction."
+        }
+      }
+    }
+  },
+  "raw_responses": {
+    "zero_shot": "```json\n{\n  \"conflicting_claim\": \"Whether the optimal way to learn high-quality semantic representations via masked image modeling is through the prediction of latent clusterings or through a joint-embedding predictive architecture (JEPA).\",\n  \"conflict_type\": \"methodological_disagreement\",\n  \"explanation\": \"Paper B proposes I-JEPA, which focuses on predicting target block representations in a latent space to avoid generative pitfalls and hand-crafted augmentations. Paper A argues that existing MIM models (which would include the predictive paradigm of I-JEPA) still lag behind state-of-the-art performance, proposing instead a clustering-based loss (CAPI) to improve representation quality. The disagreement lies in the fundamental objective function used to supervise the prediction of masked patches.\"\n}\n```",
+    "few_shot": "```json\n{\n  \"conflicting_claim\": \"Whether Masked Image Modeling (MIM) frameworks can achieve state-of-the-art semantic representation performance compared to joint-embedding predictive architectures.\",\n  \"conflict_type\": \"methodological_disagreement\",\n  \"explanation\": \"Paper B argues that a non-generative Joint-Embedding Predictive Architecture (I-JEPA) is necessary to learn highly semantic representations without relying on hand-crafted augmentations. In contrast, Paper A claims that a pure-MIM framework (CAPI) can approach state-of-the-art performance (like DINOv2) by changing the target representation to latent clusterings. The disagreement stems from their different methodological approaches to predicting masked patches: one using a joint-embedding predictive architecture and the other using a clustering-based MIM loss.\"\n}\n```",
+    "structured": "```json\n{\n  \"comparison\": {\n    \"research_question\": \"Paper A asks how to improve Masked Image Modeling (MIM) to reach state-of-the-art performance via latent cluster prediction. Paper B asks how to learn semantic representations without hand-crafted augmentations using a Joint-Embedding Predictive Architecture (JEPA).\",\n    \"method\": \"Paper A uses a pure-MIM framework (CAPI) with a clustering-based loss and ViT-L backbone. Paper B uses a non-generative joint-embedding architecture (I-JEPA) predicting target block representations from a context block using ViT-Huge/14.\",\n    \"evaluation\": \"Paper A reports linear probing accuracy on ImageNet (83.8%) and mIoU on ADE20K (32.1%). Paper B reports downstream performance on linear classification, object counting, and depth prediction.\",\n    \"main_finding\": \"Paper A concludes that predicting latent clusterings allows MIM to substantially outperform previous MIM methods and approach DINOv2. Paper B concludes that a non-generative predictive architecture (I-JEPA) is highly scalable and effective for semantic representations.\",\n    \"cause\": \"The papers differ in their fundamental approach to the 'prediction' task in masked modeling: Paper A focuses on improving the target representation via clustering within a MIM framework, while Paper B argues for a non-generative joint-embedding approach to avoid the pitfalls of pixel-level or generative reconstruction.\"\n  },\n  \"conflicting_claim\": \"Whether the optimal way to learn semantic representations via masking is through a clustering-based MIM framework (Paper A) or a non-generative Joint-Embedding Predictive Architecture (Paper B).\",\n  \"conflict_type\": \"methodological_disagreement\",\n  \"explanation\": \"Paper A and Paper B propose different architectural paradigms to solve the problem of representation learning from masked images. Paper A advocates for a refined MIM approach using latent cluster prediction to bridge the gap to state-of-the-art models. In contrast, Paper B argues that a non-generative joint-embedding approach (I-JEPA) is the superior way to capture semantic information without relying on generative targets or heavy augmentations.\"\n}\n```"
+  }
+}

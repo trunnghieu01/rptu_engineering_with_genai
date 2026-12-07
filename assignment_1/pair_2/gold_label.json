@@ -1,0 +1,21 @@
+{
+  "pair_id": "vo-pair2",
+  "domain": "self-supervised visual pretraining",
+  "paper_a": {
+    "title": "DINOv3",
+    "authors": "Oriane Siméoni, Huy V. Vo, Maximilian Seitzer, Federico Baldassarre, Maxime Oquab, Cijo Jose, et al.",
+    "year": 2025,
+    "doi_or_url": "https://arxiv.org/abs/2508.10104"
+  },
+  "paper_b": {
+    "title": "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture",
+    "authors": "Mahmoud Assran, Quentin Duval, Ishan Misra, Piotr Bojanowski, Pascal Vincent, Michael Rabbat, Yann LeCun, Nicolas Ballas",
+    "year": 2023,
+    "doi_or_url": "https://arxiv.org/abs/2301.08243"
+  },
+  "conflicting_claim": "View-invariance objectives with hand-crafted data augmentations degrade fine-grained spatial representations and must be replaced by augmentation-free latent masked prediction.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Section 3.2 & Section 4.1–4.2, Figures 5–6: Multi-crop view-invariance (DINO + iBOT + KoLeo) loses patch locality only during prolonged large-scale training due to patch-to-CLS similarity drift; adding Gram anchoring preserves patch consistency, reaching better results than the baselines (Section 5.1, Table 3).",
+  "evidence_b": "Section 1 & Section 6, Table 4: Hand-crafted view-invariance augmentations introduce inductive biases that discard local spatial details; removing view augmentations in I-JEPA outperforms DINO and iBOT on downstream tasks.",
+  "explanation": "Rather than a direct contradiction, the conclusions reflect a scope mismatch across training scale, regularization, and evaluation benchmarks. Paper B tests unregularized view-invariance baselines (DINO, iBOT) pretrained on ImageNet-1K (1.28M images) and evaluates low-level synthetic spatial probes (CLEVR). Paper A scales view-invariant pretraining to 1.7B curated images (LVD-1689M) and 7B parameters while introducing Gram anchoring to explicitly prevent patch-feature collapse, evaluating on high-resolution real-world dense prediction (ADE20k, NYUv2, KITTI)."
+}

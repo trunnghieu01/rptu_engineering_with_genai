@@ -1,0 +1,47 @@
+{
+  "pair_id": "pair_2",
+  "gold_pair_id": "vo-pair2",
+  "model": "gemma-4-31b-it",
+  "evaluated_at": "2026-12-07T16:12:16+00:00",
+  "temperature": 0.0,
+  "input_text": {
+    "paper_a": "paper_a_abstract.txt",
+    "paper_b": "paper_b_abstract.txt"
+  },
+  "prompt_templates": {
+    "zero_shot": "prompts/zero_shot.md",
+    "few_shot": "prompts/few_shot.md",
+    "structured": "prompts/structured.md"
+  },
+  "predictions": {
+    "zero_shot": {
+      "conflicting_claim": "The optimal approach for learning high-quality visual representations depends on whether one should rely on data-augmentation and scaling (DINOv3) or a non-generative joint-embedding predictive architecture that avoids hand-crafted augmentations (I-JEPA).",
+      "conflict_type": "methodological_disagreement",
+      "explanation": "Paper A (DINOv3) focuses on scaling datasets and model sizes while introducing 'Gram anchoring' to maintain dense feature quality during long training schedules. In contrast, Paper B (I-JEPA) argues for a non-generative predictive architecture that specifically avoids hand-crafted data augmentations, relying instead on a masking strategy to learn semantic representations. The disagreement lies in the fundamental training objective: one optimizes a distillation-based framework with scaling, while the other utilizes a joint-embedding predictive architecture."
+    },
+    "few_shot": {
+      "conflicting_claim": "The optimal approach for learning scalable, high-quality visual representations depends on whether one should rely on data-augmentation strategies or a joint-embedding predictive architecture (JEPA) that avoids them.",
+      "conflict_type": "methodological_disagreement",
+      "explanation": "Paper B argues that semantic representations can be learned without relying on hand-crafted data augmentations by using a predictive architecture (I-JEPA) that predicts target blocks from a context block. In contrast, Paper A (DINOv3) builds upon the DINO lineage, which fundamentally relies on data augmentation and distillation strategies to scale and maintain feature quality. The disagreement is methodological, as they propose fundamentally different training paradigms—predictive masking versus contrastive/distillation-based augmentation—to achieve the same goal of a scalable vision foundation model."
+    },
+    "structured": {
+      "conflicting_claim": "There is no direct scientific conflict or contradictory claim between the two papers; they propose different methodological paths to achieve scalable self-supervised visual representations.",
+      "conflict_type": "methodological_disagreement",
+      "explanation": "Paper A relies on the DINO lineage of self-distillation and scaling strategies to achieve state-of-the-art performance. In contrast, Paper B argues for a Joint-Embedding Predictive Architecture (I-JEPA) specifically to remove the dependency on hand-crafted data augmentations. The disagreement is not over a factual result, but over the optimal architectural approach for self-supervised learning.",
+      "extra": {
+        "comparison": {
+          "research_question": "Paper A focuses on scaling self-supervised learning to massive datasets and architectures while maintaining dense feature quality. Paper B focuses on learning semantic representations without relying on hand-crafted data augmentations.",
+          "method": "Paper A uses a DINO-based framework (self-distillation) with 'Gram anchoring' to prevent feature degradation and post-hoc alignment strategies. Paper B uses a Joint-Embedding Predictive Architecture (I-JEPA) that predicts target block representations from a context block using a specific masking strategy.",
+          "evaluation": "Paper A evaluates on a broad range of vision tasks without fine-tuning, emphasizing dense features. Paper B evaluates on linear classification, object counting, and depth prediction.",
+          "main_finding": "Paper A concludes that scaling data/model size and using Gram anchoring creates a versatile foundation model that outperforms specialized state-of-the-art models. Paper B concludes that a non-generative predictive architecture (I-JEPA) can learn highly semantic representations without data augmentations.",
+          "cause": "The papers do not report opposing results on the same specific hypothesis; rather, they propose fundamentally different architectural paradigms (self-distillation vs. predictive joint-embedding) to achieve the goal of scalable visual representation learning."
+        }
+      }
+    }
+  },
+  "raw_responses": {
+    "zero_shot": "```json\n{\n  \"conflicting_claim\": \"The optimal approach for learning high-quality visual representations depends on whether one should rely on data-augmentation and scaling (DINOv3) or a non-generative joint-embedding predictive architecture that avoids hand-crafted augmentations (I-JEPA).\",\n  \"conflict_type\": \"methodological_disagreement\",\n  \"explanation\": \"Paper A (DINOv3) focuses on scaling datasets and model sizes while introducing 'Gram anchoring' to maintain dense feature quality during long training schedules. In contrast, Paper B (I-JEPA) argues for a non-generative predictive architecture that specifically avoids hand-crafted data augmentations, relying instead on a masking strategy to learn semantic representations. The disagreement lies in the fundamental training objective: one optimizes a distillation-based framework with scaling, while the other utilizes a joint-embedding predictive architecture.\"\n}\n```",
+    "few_shot": "```json\n{\n  \"conflicting_claim\": \"The optimal approach for learning scalable, high-quality visual representations depends on whether one should rely on data-augmentation strategies or a joint-embedding predictive architecture (JEPA) that avoids them.\",\n  \"conflict_type\": \"methodological_disagreement\",\n  \"explanation\": \"Paper B argues that semantic representations can be learned without relying on hand-crafted data augmentations by using a predictive architecture (I-JEPA) that predicts target blocks from a context block. In contrast, Paper A (DINOv3) builds upon the DINO lineage, which fundamentally relies on data augmentation and distillation strategies to scale and maintain feature quality. The disagreement is methodological, as they propose fundamentally different training paradigms—predictive masking versus contrastive/distillation-based augmentation—to achieve the same goal of a scalable vision foundation model.\"\n}\n```",
+    "structured": "```json\n{\n  \"comparison\": {\n    \"research_question\": \"Paper A focuses on scaling self-supervised learning to massive datasets and architectures while maintaining dense feature quality. Paper B focuses on learning semantic representations without relying on hand-crafted data augmentations.\",\n    \"method\": \"Paper A uses a DINO-based framework (self-distillation) with 'Gram anchoring' to prevent feature degradation and post-hoc alignment strategies. Paper B uses a Joint-Embedding Predictive Architecture (I-JEPA) that predicts target block representations from a context block using a specific masking strategy.\",\n    \"evaluation\": \"Paper A evaluates on a broad range of vision tasks without fine-tuning, emphasizing dense features. Paper B evaluates on linear classification, object counting, and depth prediction.\",\n    \"main_finding\": \"Paper A concludes that scaling data/model size and using Gram anchoring creates a versatile foundation model that outperforms specialized state-of-the-art models. Paper B concludes that a non-generative predictive architecture (I-JEPA) can learn highly semantic representations without data augmentations.\",\n    \"cause\": \"The papers do not report opposing results on the same specific hypothesis; rather, they propose fundamentally different architectural paradigms (self-distillation vs. predictive joint-embedding) to achieve the goal of scalable visual representation learning.\"\n  },\n  \"conflicting_claim\": \"There is no direct scientific conflict or contradictory claim between the two papers; they propose different methodological paths to achieve scalable self-supervised visual representations.\",\n  \"conflict_type\": \"methodological_disagreement\",\n  \"explanation\": \"Paper A relies on the DINO lineage of self-distillation and scaling strategies to achieve state-of-the-art performance. In contrast, Paper B argues for a Joint-Embedding Predictive Architecture (I-JEPA) specifically to remove the dependency on hand-crafted data augmentations. The disagreement is not over a factual result, but over the optimal architectural approach for self-supervised learning.\"\n}\n```"
+  }
+}

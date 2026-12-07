@@ -1,0 +1,21 @@
+{
+  "pair_id": "vo-pair1",
+  "domain": "self-supervised visual pretraining",
+  "paper_a": {
+    "title": "DINOv3",
+    "authors": "Oriane Siméoni, Huy V. Vo, Maximilian Seitzer, Federico Baldassarre, Maxime Oquab, Cijo Jose, Vasil Khalidov, Marc Szafraniec, Seungeun Yi, Michaël Ramamonjisoa, Francisco Massa, Daniel Haziza, Luca Wehrstedt, Jianyuan Wang, Timothée Darcet, Théo Moutakanni, Leonel Sentana, Claire Roberts, Andrea Vedaldi, Jamie Tolan, John Brandt, Camille Couprie, Julien Mairal, Hervé Jégou, Patrick Labatut, Piotr Bojanowski",
+    "year": 2025,
+    "doi_or_url": "https://arxiv.org/abs/2508.10104"
+  },
+  "paper_b": {
+    "title": "Cluster and Predict Latent Patches for Improved Masked Image Modeling",
+    "authors": "Timothée Darcet, Federico Baldassarre, Maxime Oquab, Julien Mairal, Piotr Bojanowski",
+    "year": 2025,
+    "doi_or_url": "https://arxiv.org/abs/2502.08769"
+  },
+  "conflicting_claim": "Strong general-purpose visual representations require combining global image-level discriminative objectives with local patch-level objectives rather than relying solely on pure masked latent patch prediction.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Section 2 & Section 3 (Figures 2–3): DINOv3 retains the joint global (DINO) and local (iBOT) discriminative self-distillation objective with multi-crop augmentation at 7B scale on 1.7B images (LVD-1689M). DINOv3 resolves global [CLS] optimization dominating via Gram anchoring—regularizing patch similarity matrices against an earlier teacher—achieving state-of-the-art global and dense results without dropping the global loss (Section 4, Tables 1–4).",
+  "evidence_b": "Section 1 & Section 3 (Figure 2): CAPI argues that joint global-and-local objectives introduce competing optimization pressures and hyperparameter complexity. By eliminating the global [CLS] loss and multi-crop views in favor of pure masked latent patch clustering and prediction via a cross-attention decoder, CAPI outperforms DINOv2 on dense tasks while achieving competitive global accuracy with attentive pooling (Section 4, Tables 1–3).",
+  "explanation": "The disagreement reflects a scope mismatch in training horizon and global feature readout rather than a direct empirical contradiction. CAPI evaluates ViT-L and ViT-H models up to 142M images (LVD-142M) over standard schedules and uses a trained attentive-pooling probe for global classification (Section 4.1, Table 1), because omitting a global [CLS] objective leaves the raw [CLS] token weak. Conversely, DINOv3 targets 7B-parameter scaling on 1.7B images with off-the-shelf [CLS] linear/k-NN probing and extended training schedules, where long-horizon dense feature drift requires Gram anchoring to keep global and local representations aligned."
+}

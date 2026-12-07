@@ -1,0 +1,47 @@
+{
+  "pair_id": "pair_1",
+  "gold_pair_id": "vo-pair1",
+  "model": "gemma-4-31b-it",
+  "evaluated_at": "2026-12-07T16:11:59+00:00",
+  "temperature": 0.0,
+  "input_text": {
+    "paper_a": "paper_a_abstract.txt",
+    "paper_b": "paper_b_abstract.txt"
+  },
+  "prompt_templates": {
+    "zero_shot": "prompts/zero_shot.md",
+    "few_shot": "prompts/few_shot.md",
+    "structured": "prompts/structured.md"
+  },
+  "predictions": {
+    "zero_shot": {
+      "conflicting_claim": "Whether Masked Image Modeling (MIM) can achieve state-of-the-art performance compared to self-distillation methods like the DINO series.",
+      "conflict_type": "methodological_disagreement",
+      "explanation": "Paper B argues that pure-MIM frameworks (like CAPI) are still lagging behind the state-of-the-art and only 'approach' the performance of DINOv2. In contrast, Paper A presents DINOv3 as a versatile foundation model that significantly surpasses previous self-supervised models across a broad range of settings. The disagreement stems from the different training paradigms: CAPI focuses on improving MIM via latent clustering, while DINOv3 relies on scaling and self-distillation strategies."
+    },
+    "few_shot": {
+      "conflicting_claim": "Whether Masked Image Modeling (MIM) can achieve state-of-the-art performance compared to self-distillation methods like DINO.",
+      "conflict_type": "methodological_disagreement",
+      "explanation": "Paper B argues that existing MIM models lag behind the state-of-the-art and proposes CAPI to close the gap, noting that it only 'approaches' the performance of DINOv2. In contrast, Paper A presents DINOv3 as a versatile foundation model that significantly surpasses previous self-supervised models across a broad range of settings. The conflict stems from the different training paradigms—MIM (predicting masked patches) versus the self-distillation/contrastive approach used by the DINO family."
+    },
+    "structured": {
+      "conflicting_claim": "Whether a pure Masked Image Modeling (MIM) approach can reach or exceed the performance of the DINO-style self-distillation foundation models.",
+      "conflict_type": "methodological_disagreement",
+      "explanation": "Paper A asserts that the path to SOTA vision foundation models lies in scaling and specific stabilization techniques like Gram anchoring within the DINO framework. In contrast, Paper B argues that the performance gap of MIM can be closed by changing the target representation to latent clusters. The conflict is methodological, as they propose different architectural and objective-based paths to achieve state-of-the-art visual representations.",
+      "extra": {
+        "comparison": {
+          "research_question": "Paper A focuses on scaling self-supervised learning to create a versatile vision foundation model (DINOv3) that outperforms specialized SOTA. Paper B focuses on improving Masked Image Modeling (MIM) via latent cluster prediction (CAPI) to close the gap with SOTA models like DINOv2.",
+          "method": "Paper A uses a scaling-centric approach with 'Gram anchoring' to prevent dense feature degradation and post-hoc strategies for flexibility. Paper B uses a pure-MIM framework (CAPI) based on predicting latent clusterings with a clustering-based loss.",
+          "evaluation": "Paper A evaluates across a broad range of vision tasks without fine-tuning, emphasizing dense features. Paper B evaluates using linear probes on ImageNet (accuracy) and ADE20K (mIoU).",
+          "main_finding": "Paper A claims DINOv3 outperforms specialized state-of-the-art models across a broad range of settings. Paper B claims CAPI substantially outperforms previous MIM methods and 'approaches' the performance of DINOv2.",
+          "cause": "The papers do not report opposing results on the same method, but rather represent a competition between different paradigms (General Foundation Scaling vs. Pure-MIM) and different performance benchmarks (DINOv3 vs. DINOv2/CAPI)."
+        }
+      }
+    }
+  },
+  "raw_responses": {
+    "zero_shot": "```json\n{\n  \"conflicting_claim\": \"Whether Masked Image Modeling (MIM) can achieve state-of-the-art performance compared to self-distillation methods like the DINO series.\",\n  \"conflict_type\": \"methodological_disagreement\",\n  \"explanation\": \"Paper B argues that pure-MIM frameworks (like CAPI) are still lagging behind the state-of-the-art and only 'approach' the performance of DINOv2. In contrast, Paper A presents DINOv3 as a versatile foundation model that significantly surpasses previous self-supervised models across a broad range of settings. The disagreement stems from the different training paradigms: CAPI focuses on improving MIM via latent clustering, while DINOv3 relies on scaling and self-distillation strategies.\"\n}\n```",
+    "few_shot": "```json\n{\n  \"conflicting_claim\": \"Whether Masked Image Modeling (MIM) can achieve state-of-the-art performance compared to self-distillation methods like DINO.\",\n  \"conflict_type\": \"methodological_disagreement\",\n  \"explanation\": \"Paper B argues that existing MIM models lag behind the state-of-the-art and proposes CAPI to close the gap, noting that it only 'approaches' the performance of DINOv2. In contrast, Paper A presents DINOv3 as a versatile foundation model that significantly surpasses previous self-supervised models across a broad range of settings. The conflict stems from the different training paradigms—MIM (predicting masked patches) versus the self-distillation/contrastive approach used by the DINO family.\"\n}\n```",
+    "structured": "```json\n{\n  \"comparison\": {\n    \"research_question\": \"Paper A focuses on scaling self-supervised learning to create a versatile vision foundation model (DINOv3) that outperforms specialized SOTA. Paper B focuses on improving Masked Image Modeling (MIM) via latent cluster prediction (CAPI) to close the gap with SOTA models like DINOv2.\",\n    \"method\": \"Paper A uses a scaling-centric approach with 'Gram anchoring' to prevent dense feature degradation and post-hoc strategies for flexibility. Paper B uses a pure-MIM framework (CAPI) based on predicting latent clusterings with a clustering-based loss.\",\n    \"evaluation\": \"Paper A evaluates across a broad range of vision tasks without fine-tuning, emphasizing dense features. Paper B evaluates using linear probes on ImageNet (accuracy) and ADE20K (mIoU).\",\n    \"main_finding\": \"Paper A claims DINOv3 outperforms specialized state-of-the-art models across a broad range of settings. Paper B claims CAPI substantially outperforms previous MIM methods and 'approaches' the performance of DINOv2.\",\n    \"cause\": \"The papers do not report opposing results on the same method, but rather represent a competition between different paradigms (General Foundation Scaling vs. Pure-MIM) and different performance benchmarks (DINOv3 vs. DINOv2/CAPI).\"\n  },\n  \"conflicting_claim\": \"Whether a pure Masked Image Modeling (MIM) approach can reach or exceed the performance of the DINO-style self-distillation foundation models.\",\n  \"conflict_type\": \"methodological_disagreement\",\n  \"explanation\": \"Paper A asserts that the path to SOTA vision foundation models lies in scaling and specific stabilization techniques like Gram anchoring within the DINO framework. In contrast, Paper B argues that the performance gap of MIM can be closed by changing the target representation to latent clusters. The conflict is methodological, as they propose different architectural and objective-based paths to achieve state-of-the-art visual representations.\"\n}\n```"
+  }
+}
